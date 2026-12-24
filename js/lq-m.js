@@ -27,7 +27,7 @@
       var msg="ملاحظة على موقع لقاء الاثنين\nالصفحة: "+document.title+"\nالموضع: "+section(el)+"\nالنص: «"+(txt.length>160?txt.slice(0,160)+"…":txt)+"»\nالملاحظة: "+note+"\nالرابط: "+url;
       window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener");m.remove()};
   }
-  var sel="main .read p, main .facts>div, main .time li>div, main details>p, main .gl li>div>p, main .lead";
+  var sel="main .read p, main .facts>div, main .time li>div, main details>p, main .gl li>div>p, main .lead, main .reel figcaption";
   [].forEach.call(document.querySelectorAll(sel),function(el){
     if(el.querySelector(".rv-b"))return;var b=document.createElement("button");b.type="button";b.className="rv-b";b.textContent="ملاحظة";b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();open(el)};
     el.classList.add("rv-t");el.appendChild(b)});
